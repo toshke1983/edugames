@@ -346,6 +346,51 @@ const APP_DATA = [
                 ]
             },
             {
+                "name": "Wörter 101 bis 110",
+                "items": [
+                    {
+                        "text": "Sabine hat ein Glas zerbrochen.",
+                        "audio_file": "audio/8835cd3653a829a48e97a484bacb87b3.mp3"
+                    },
+                    {
+                        "text": "Kühe fressen Gras.",
+                        "audio_file": "audio/5366886ff2aec44808ec0f338f4aaeb2.mp3"
+                    },
+                    {
+                        "text": "Wovor hat er Angst?",
+                        "audio_file": "audio/331f7cde6a496a3e45c2f484a08dac13.mp3"
+                    },
+                    {
+                        "text": "Ich war ganz erschrocken.",
+                        "audio_file": "audio/9485be087db4961145f8302c37f2a9c8.mp3"
+                    },
+                    {
+                        "text": "Jens liest gerade die Zeitung.",
+                        "audio_file": "audio/ed2fc70a59f295dc2d30a06049e08c67.mp3"
+                    },
+                    {
+                        "text": "Er stand in der Mitte des Tores.",
+                        "audio_file": "audio/d4a3fb5cf561d9a379024e0a1a9f620c.mp3"
+                    },
+                    {
+                        "text": "Das hat er mir anders erzählt.",
+                        "audio_file": "audio/e78e74f72debfd9cbc8821b51aab55fc.mp3"
+                    },
+                    {
+                        "text": "Wir setzen uns an den Tisch.",
+                        "audio_file": "audio/0ee5e9fdff2e8180925bba61f0c00330.mp3"
+                    },
+                    {
+                        "text": "Das Reh flüchtete in den Wald.",
+                        "audio_file": "audio/043c06b9f9dd8758233ab61edb594687.mp3"
+                    },
+                    {
+                        "text": "Sie gucken uns nicht an.",
+                        "audio_file": "audio/e1f2f3c1d95d607d0d10a6e50f87d68f.mp3"
+                    }
+                ]
+            },
+            {
                 "name": "Fehlerwörter 300",
                 "items": [
                     {
@@ -1673,6 +1718,39 @@ const APP_DATA = [
                     {
                         "text": "We can paint and hide eggs.",
                         "audio_file": "audio/a8f0d9a5ce9365e3e3c671efecdf8d85.mp3"
+                    }
+                ]
+            },
+            {
+                "name": "Sentences 8.4.2026",
+                "items": [
+                    {
+                        "text": "We took a boat ride in the evening.",
+                        "audio_file": "audio/684236e0f52677547307d63dbf43f614.mp3"
+                    },
+                    {
+                        "text": "Tomorrow morning we will take a bus to the city.",
+                        "audio_file": "audio/2fae97f2121641673c91c5049d069caf.mp3"
+                    },
+                    {
+                        "text": "Yesterday afternoon we took a taxi to the zoo.",
+                        "audio_file": "audio/aee38db263f7d503e7f0263f9170937f.mp3"
+                    },
+                    {
+                        "text": "We saw the sunset at the beach today.",
+                        "audio_file": "audio/0842b96fea5ad7b46b31a014c1b675fa.mp3"
+                    },
+                    {
+                        "text": "The train came late at night.",
+                        "audio_file": "audio/ddd42f9d9228fc378f29a92385909099.mp3"
+                    },
+                    {
+                        "text": "We will fly to a new country next week.",
+                        "audio_file": "audio/50a5a1eacea7a735005875fd5e487da0.mp3"
+                    },
+                    {
+                        "text": "The sun came up at dawn.",
+                        "audio_file": "audio/eb25d4bafa969c20694c4d1c18f7fd6c.mp3"
                     }
                 ]
             }
