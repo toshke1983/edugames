@@ -391,6 +391,55 @@ const APP_DATA = [
                 ]
             },
             {
+                "name": "Wörter 110 bis 120",
+                "items": [
+                    {
+                        "text": "Sie gucken uns nicht an.",
+                        "audio_file": "audio/e1f2f3c1d95d607d0d10a6e50f87d68f.mp3"
+                    },
+                    {
+                        "text": "Er stiess mit dem Fuss gegen einen Stein.",
+                        "audio_file": "audio/b2362f2949d77094635727873a0b0a87.mp3"
+                    },
+                    {
+                        "text": "Wer wagt, der gewinnt.",
+                        "audio_file": "audio/b0dff8d4b882be5f81cddee5154b831f.mp3"
+                    },
+                    {
+                        "text": "Der Mond schien hell.",
+                        "audio_file": "audio/23662fafcaebecdffd14be045714e860.mp3"
+                    },
+                    {
+                        "text": "Seine beste Zeit ist vorbei.",
+                        "audio_file": "audio/a4e748fbc7d868ce989f300f7f074101.mp3"
+                    },
+                    {
+                        "text": "Sie zieht ihn an den Haaren.",
+                        "audio_file": "audio/baf74d4aa4d8f1c20b9a3d9fabb17eb3.mp3"
+                    },
+                    {
+                        "text": "Wenn er sich Mühe gibt, trifft er auch.",
+                        "audio_file": "audio/8eab477156d184d55928de81308cb7a8.mp3"
+                    },
+                    {
+                        "text": "Er schnitt ein Stück von der Wurst ab.",
+                        "audio_file": "audio/55f4d00a95d4fe78773873457ca4a4f8.mp3"
+                    },
+                    {
+                        "text": "Artur möchte zur Polizei.",
+                        "audio_file": "audio/c8e0e2b0c5d229e50259dc43a114c662.mp3"
+                    },
+                    {
+                        "text": "Meine Jacke ist ganz nass.",
+                        "audio_file": "audio/84e6207f9808a102292bff8b059ccefd.mp3"
+                    },
+                    {
+                        "text": "Der Film war überhaupt nicht lustig.",
+                        "audio_file": "audio/023c42d45fc199394c0df3b1713f4afb.mp3"
+                    }
+                ]
+            },
+            {
                 "name": "Fehlerwörter 300",
                 "items": [
                     {
