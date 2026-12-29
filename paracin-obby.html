@@ -176,12 +176,32 @@ html, body {
   font-size: 1.25rem;
   font-weight: 900;
   margin-top: 6px;
+  text-align: center;
+}
+
+.pc-avatar-wrap {
+  height: 118px;
+  margin: 6px 0 4px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pc-avatar-img {
+  width: 114px;
+  height: 114px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.28));
 }
 
 .pc-tier {
   font-size: 0.82rem;
   font-weight: 700;
   opacity: 0.94;
+  text-align: center;
 }
 
 .pc-stars {
@@ -189,6 +209,7 @@ html, body {
   font-size: 0.85rem;
   font-weight: 800;
   color: #fef08a;
+  text-align: center;
 }
 
 /* Custom editor */
@@ -481,6 +502,15 @@ html, body {
 
 .map-factory-btn .map-cp-num {
   background: #ec4899;
+}
+
+.map-house-btn {
+  border-color: #f59e0b !important;
+  background: linear-gradient(135deg, #fef3c7, #ffedd5) !important;
+}
+
+.map-house-btn .map-cp-num {
+  background: #d97706;
 }
 
 .map-arcade-row {
@@ -1214,8 +1244,6 @@ html, body {
           <span id="hud-avatar">🌸</span>
           <strong id="hud-name">Luna</strong>
         </div>
-        <div id="hud-zone" class="hud-pill">Čegarska 2 &amp; Vrapčane</div>
-        <div id="hud-cp" class="hud-pill">CP 1/12</div>
         <div id="hud-stars" class="hud-pill hud-stars">★ 0</div>
         <div id="hud-candies" class="hud-pill hud-candies">🍬 0</div>
         <div id="hud-bonus" class="hud-pill hud-bonus">🏆 0</div>
@@ -1223,13 +1251,8 @@ html, body {
       </div>
       <div class="hud-right">
         <button type="button" class="hud-btn lang-toggle-btn hud-lang-small">🇬🇧 <strong>EN</strong> / SR</button>
-        <button id="btn-assist" type="button" class="hud-btn">2x🕊️</button>
         <button id="btn-wardrobe" type="button" class="hud-btn">👑</button>
-        <button id="btn-map" type="button" class="hud-btn">🗺️</button>
-        <button id="btn-touch-toggle" type="button" class="hud-btn">🕹️</button>
         <button id="btn-sound" type="button" class="hud-btn">🔊</button>
-        <button id="btn-respawn" type="button" class="hud-btn">↺</button>
-        <button id="btn-help" type="button" class="hud-btn">❓</button>
         <button id="btn-menu" type="button" class="hud-btn">🏠</button>
       </div>
     </div>
@@ -1296,31 +1319,6 @@ html, body {
       <div id="wardrobe-hats-grid" class="cos-grid"></div>
       <h3 id="wardrobe-trails-heading" class="section-heading"></h3>
       <div id="wardrobe-trails-grid" class="cos-grid"></div>
-    </div>
-  </div>
-
-  <!-- Map Modal -->
-  <div id="map-modal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="map-title"></h2>
-        <button id="map-close" type="button" class="secondary-cta"></button>
-      </div>
-      <p id="map-subtitle" class="start-sub"></p>
-      <div id="map-list" class="map-list"></div>
-    </div>
-  </div>
-
-  <!-- Controls Help Modal -->
-  <div id="controls-modal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="controls-title"></h2>
-        <button id="controls-close" type="button" class="secondary-cta"></button>
-      </div>
-      <p id="controls-goal" class="puzzle-prompt"></p>
-      <p id="controls-desktop"></p>
-      <p id="controls-touch"></p>
     </div>
   </div>
 
@@ -1538,6 +1536,19 @@ html, body {
       hat_crystalCrown: 'SFS Crystal Crown',
       hat_starHalo: 'Petrus Star Halo',
       hat_lollipopHat: 'Paraćinka Lollipop Hat',
+      hat_catEars: 'Tuxedo Kitty Ears',
+      zoneHouseName: 'Čegarska 2 House',
+      enterHouseBtn: '🏠 Enter House (Kitty!)',
+      exitHouseBtn: '🚪 Exit House to Yard',
+      mapHouseEntry: 'Čegarska 2 House (Tuxedo Kitty!)',
+      lockedCatFed: 'Feed Kitty 🐱',
+      houseWelcome: 'Meow! Welcome inside Čegarska 2, {name}! Play with the red yarn or climb the furniture to get Cat Food on the top shelf!',
+      catFoodFoundToast: '🐟 Yummy Cat Food! Bring it down to your hungry black-and-white kitty!',
+      catFedToast: 'Purr-fect! You fed Kitty! Unlocked 🐱 Kitty Ears & a 🏆 Golden Trophy popped out!',
+      petCatBtn: '🐾 Pet Kitty!',
+      feedCatBtn: '🐟 Feed Kitty!',
+      petCatToast: 'Purrrr~ Kitty loves playing with the red yarn ball!',
+      yarnRewardToast: '🐾 Kitty caught the yarn 3 times! +1 Bonus Candy!',
       factoryEntryTitle: 'Paraćinka Candy Door',
       zoranTitle: 'Grandpa Zoran’s Surprise!',
       borinkaTitle: 'Grandma Borinka’s Surprise!',
@@ -1720,6 +1731,19 @@ html, body {
       hat_crystalCrown: 'SFS kristalna kruna',
       hat_starHalo: 'Zvezdani oreol Petrusa',
       hat_lollipopHat: 'Paraćinka lizalica',
+      hat_catEars: 'Mačje uši',
+      zoneHouseName: 'Kuća Čegarska 2',
+      enterHouseBtn: '🏠 Uđi u kuću (Maca!)',
+      exitHouseBtn: '🚪 Izađi u dvorište',
+      mapHouseEntry: 'Kuća u Čegarskoj 2 (Crno-bela maca!)',
+      lockedCatFed: 'Nahrani macu 🐱',
+      houseWelcome: 'Mjau! Dobrodošla u kuću u Čegarskoj 2, {name}! Igraj se crvenim klupkom ili se popni po nameštaju po hranu za macu na gornjoj polici!',
+      catFoodFoundToast: '🐟 Hrana za macu pronađena! Odnesi je gladnoj crno-beloj maci!',
+      catFedToast: 'Predenje od sreće! Nahranila si macu! Otključane su 🐱 Mačje uši i iskočio je 🏆 Zlatni trofej!',
+      petCatBtn: '🐾 Pomazi macu!',
+      feedCatBtn: '🐟 Nahrani macu!',
+      petCatToast: 'Prrr~ Maca voli da se igra crvenim klupkom vune!',
+      yarnRewardToast: '🐾 Maca je uhvatila klupko 3 puta! +1 Bombona!',
       factoryEntryTitle: 'Vrata fabrike Paraćinka',
       zoranTitle: 'Iznenađenje od deda Zorana!',
       borinkaTitle: 'Iznenađenje od bake Borinke!',
@@ -1811,8 +1835,8 @@ html, body {
   var TIER_PHYSICS = {
     1: { maxJumps: 2, runSpeed: 7.9, coyoteTime: 0.22, jumpBuffer: 0.18, padGrace: 0.28, obstacleSpeed: 0.65, glassDelay: 2.2 },
     2: { maxJumps: 2, runSpeed: 8.5, coyoteTime: 0.17, jumpBuffer: 0.15, padGrace: 0.18, obstacleSpeed: 0.85, glassDelay: 1.7 },
-    3: { maxJumps: 1, runSpeed: 9.0, coyoteTime: 0.13, jumpBuffer: 0.12, padGrace: 0.10, obstacleSpeed: 1.00, glassDelay: 1.35 },
-    4: { maxJumps: 1, runSpeed: 9.4, coyoteTime: 0.10, jumpBuffer: 0.10, padGrace: 0.05, obstacleSpeed: 1.18, glassDelay: 1.10 }
+    3: { maxJumps: 2, runSpeed: 9.0, coyoteTime: 0.13, jumpBuffer: 0.12, padGrace: 0.10, obstacleSpeed: 1.00, glassDelay: 1.35 },
+    4: { maxJumps: 2, runSpeed: 9.4, coyoteTime: 0.10, jumpBuffer: 0.10, padGrace: 0.05, obstacleSpeed: 1.18, glassDelay: 1.10 }
   };
 
   var FEATURED_PLAYERS = [
@@ -1874,7 +1898,7 @@ html, body {
       accentColor: '#00d2b4',
       shoeColor: '#e2e8f0',
       skinColor: '#f5cba7',
-      hairColor: '#dfc586',
+      hairColor: '#967144',
       hairStyle: 'bob',
       cardBg: 'linear-gradient(135deg, #3949ab 0%, #00d2b4 100%)',
       defaultHat: 'none',
@@ -1906,7 +1930,8 @@ html, body {
     { id: 'explorerHat', nameKey: 'hat_explorerHat', starsRequired: 15, icon: '👒' },
     { id: 'crystalCrown', nameKey: 'hat_crystalCrown', starsRequired: 22, icon: '👑' },
     { id: 'starHalo', nameKey: 'hat_starHalo', starsRequired: 28, icon: '🌟' },
-    { id: 'lollipopHat', nameKey: 'hat_lollipopHat', starsRequired: 999, candiesRequired: 5, icon: '🍭' }
+    { id: 'lollipopHat', nameKey: 'hat_lollipopHat', starsRequired: 999, candiesRequired: 5, icon: '🍭' },
+    { id: 'catEars', nameKey: 'hat_catEars', starsRequired: 999, catFedRequired: 1, icon: '🐱' }
   ];
 
   var TRAILS = [
@@ -1933,6 +1958,8 @@ html, body {
       wonMinigames: [],
       bonusPoints: 0,
       pendingTrophies: 0,
+      catFedCount: 0,
+      yarnBonusEarned: false,
       solvedGates: [],
       solvedBridges: [],
       hat: 'none',
@@ -1989,12 +2016,10 @@ html, body {
     } catch (e) {}
   }
 
-  function getPhysicsForPlayer(player, progress) {
+  function getPhysicsForPlayer(player) {
     var tier = (player && player.tier) || 2;
     var base = Object.assign({}, TIER_PHYSICS[tier] || TIER_PHYSICS[2]);
-    if (progress && progress.doubleJumpAssist !== null && progress.doubleJumpAssist !== undefined) {
-      base.maxJumps = progress.doubleJumpAssist ? 2 : 1;
-    }
+    base.maxJumps = 2;
     return base;
   }
 
@@ -4187,6 +4212,55 @@ html, body {
       tone(587.33, 0.08, 'sine', 0.13, 0, 740);
       tone(880, 0.12, 'triangle', 0.13, 0.05, 1046.5);
     },
+    meow: function () {
+      var c = ensureCtx();
+      if (!c) return;
+      var now = c.currentTime;
+      var osc = c.createOscillator();
+      var filter = c.createBiquadFilter();
+      var gain = c.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(480, now);
+      osc.frequency.exponentialRampToValueAtTime(780, now + 0.14);
+      osc.frequency.exponentialRampToValueAtTime(410, now + 0.42);
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1350, now);
+      filter.Q.setValueAtTime(2.6, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.22, now + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.44);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      osc.stop(now + 0.46);
+    },
+    purr: function () {
+      var c = ensureCtx();
+      if (!c) return;
+      var now = c.currentTime;
+      var osc = c.createOscillator();
+      var lfo = c.createOscillator();
+      var lfoGain = c.createGain();
+      var gain = c.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(115, now);
+      lfo.frequency.setValueAtTime(26, now);
+      lfoGain.gain.setValueAtTime(0.06, now);
+      gain.gain.setValueAtTime(0.09, now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(gain.gain);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.12, now + 0.06);
+      gain.gain.setValueAtTime(0.11, now + 0.42);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.56);
+      osc.connect(gain);
+      gain.connect(c.destination);
+      osc.start(now);
+      lfo.start(now);
+      osc.stop(now + 0.58);
+      lfo.stop(now + 0.58);
+    },
     portal: function () {
       var notes = [440, 554.37, 659.25, 880, 1108.73];
       for (var i = 0; i < notes.length; i++) {
@@ -4297,6 +4371,16 @@ html, body {
         group.add(tail);
       });
     } else if (hairStyle === 'ponytail') {
+      [-1, 1].forEach(function (side) {
+        var sidePanel = makeBox(0.09, 0.34, 0.36, hMat);
+        sidePanel.position.set(side * 0.28, -0.01, -0.02);
+        group.add(sidePanel);
+
+        var sideLock = makeBox(0.07, 0.28, 0.11, hMat);
+        sideLock.position.set(side * 0.27, -0.03, 0.14);
+        group.add(sideLock);
+      });
+
       var tie = makeBox(0.13, 0.12, 0.10, tieMat);
       tie.position.set(0, 0.12, -0.30);
       group.add(tie);
@@ -4412,6 +4496,26 @@ html, body {
       centerSwirl.rotation.x = Math.PI / 2;
       centerSwirl.position.set(0.22, 0.34, 0.04);
       group.add(centerSwirl);
+    } else if (hatId === 'catEars') {
+      var cBlack = mat('#18181b', 0.45, 0.08);
+      var cPink = mat('#f472b6', 0.45, 0.05);
+      var cWhite = mat('#f8fafc', 0.5, 0.02);
+      var band = makeBox(0.56, 0.07, 0.14, cBlack);
+      band.position.set(0, 0.01, 0.04);
+      group.add(band);
+      [-0.18, 0.18].forEach(function (ex) {
+        var ear = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.22, 4), cBlack);
+        ear.position.set(ex, 0.13, 0.04);
+        ear.rotation.y = Math.PI / 4;
+        ear.rotation.z = ex < 0 ? 0.18 : -0.18;
+        var inner = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.14, 4), cPink);
+        inner.position.set(ex, 0.12, 0.08);
+        inner.rotation.y = Math.PI / 4;
+        inner.rotation.z = ex < 0 ? 0.18 : -0.18;
+        var tuft = makeBox(0.04, 0.04, 0.04, cWhite);
+        tuft.position.set(ex * 1.15, 0.24, 0.04);
+        group.add(ear, inner, tuft);
+      });
     }
     return group;
   }
@@ -4798,11 +4902,193 @@ html, body {
     };
   }
 
+  function createCatMesh() {
+    var root = new THREE.Group();
+    var bodyGroup = new THREE.Group();
+    root.add(bodyGroup);
+
+    var blackMat = mat('#18181b', 0.45, 0.08);
+    var whiteMat = mat('#f8fafc', 0.55, 0.04);
+    var pinkMat = mat('#fb7185', 0.45, 0.05);
+    var eyeGreenMat = new THREE.MeshStandardMaterial({
+      color: '#22c55e', emissive: '#16a34a', emissiveIntensity: 0.45, roughness: 0.15, metalness: 0.1
+    });
+
+    // Black & white tuxedo body
+    var torso = makeBox(0.46, 0.36, 0.72, blackMat);
+    torso.position.set(0, 0.38, 0);
+    bodyGroup.add(torso);
+
+    // White tuxedo bib & belly + playful white back saddle patch
+    var bib = makeBox(0.32, 0.28, 0.24, whiteMat);
+    bib.position.set(0, 0.34, 0.29);
+    var belly = makeBox(0.34, 0.10, 0.62, whiteMat);
+    belly.position.set(0, 0.23, 0.02);
+    var saddle = makeBox(0.38, 0.06, 0.26, whiteMat);
+    saddle.position.set(0, 0.55, -0.06);
+    bodyGroup.add(bib, belly, saddle);
+
+    // 4 Legs with white sock paws
+    function makeCatLeg(x, z) {
+      var p = new THREE.Group();
+      p.position.set(x, 0.26, z);
+      var leg = makeBox(0.12, 0.18, 0.12, blackMat);
+      leg.position.y = -0.09;
+      var sock = makeBox(0.13, 0.09, 0.15, whiteMat);
+      sock.position.set(0, -0.21, 0.02);
+      p.add(leg, sock);
+      return p;
+    }
+    var fl = makeCatLeg(-0.15, 0.24);
+    var fr = makeCatLeg(0.15, 0.24);
+    var bl = makeCatLeg(-0.15, -0.24);
+    var br = makeCatLeg(0.15, -0.24);
+    bodyGroup.add(fl, fr, bl, br);
+
+    // Head
+    var head = new THREE.Group();
+    head.position.set(0, 0.62, 0.36);
+    bodyGroup.add(head);
+
+    var skull = makeBox(0.42, 0.36, 0.36, blackMat);
+    head.add(skull);
+
+    // White tuxedo muzzle + chin
+    var muzzle = makeBox(0.30, 0.15, 0.12, whiteMat);
+    muzzle.position.set(0, -0.08, 0.16);
+    var blaze = makeBox(0.08, 0.14, 0.05, whiteMat);
+    blaze.position.set(0, 0.02, 0.175);
+    var nose = makeBox(0.07, 0.05, 0.04, pinkMat);
+    nose.position.set(0, -0.04, 0.22);
+    head.add(muzzle, blaze, nose);
+
+    // Bright green eyes & glints
+    [-0.10, 0.10].forEach(function (ex) {
+      var eye = makeBox(0.08, 0.08, 0.04, eyeGreenMat);
+      eye.position.set(ex, 0.04, 0.18);
+      var glint = makeBox(0.03, 0.03, 0.02, whiteMat);
+      glint.position.set(ex + 0.015, 0.06, 0.195);
+      head.add(eye, glint);
+    });
+
+    // Ears
+    [-0.14, 0.14].forEach(function (ex) {
+      var ear = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.18, 4), blackMat);
+      ear.position.set(ex, 0.24, 0.02);
+      ear.rotation.y = Math.PI / 4;
+      ear.rotation.z = ex < 0 ? 0.15 : -0.15;
+      var earIn = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.11, 4), pinkMat);
+      earIn.position.set(ex, 0.23, 0.06);
+      earIn.rotation.y = Math.PI / 4;
+      earIn.rotation.z = ex < 0 ? 0.15 : -0.15;
+      head.add(ear, earIn);
+    });
+
+    // Whiskers
+    [-1, 1].forEach(function (side) {
+      [0.02, -0.05].forEach(function (wy) {
+        var wh = makeBox(0.18, 0.018, 0.018, whiteMat);
+        wh.position.set(side * 0.22, wy - 0.07, 0.16);
+        wh.rotation.z = side * (wy > 0 ? 0.12 : -0.12);
+        head.add(wh);
+      });
+    });
+
+    // Tail with white tip
+    var tailPivot = new THREE.Group();
+    tailPivot.position.set(0, 0.44, -0.34);
+    bodyGroup.add(tailPivot);
+    var tailMid = makeBox(0.09, 0.09, 0.36, blackMat);
+    tailMid.position.set(0, 0.12, -0.14);
+    tailMid.rotation.x = 0.65;
+    var tailTip = makeBox(0.10, 0.10, 0.14, whiteMat);
+    tailTip.position.set(0, 0.28, -0.28);
+    tailTip.rotation.x = 0.95;
+    tailPivot.add(tailMid, tailTip);
+
+    // Floating mood indicators above head (Fish = hungry, Heart = fed/happy)
+    var hungryIcon = new THREE.Group();
+    hungryIcon.position.set(0, 1.25, 0.22);
+    var fishBody = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.17, 0),
+      mat('#fde047', 0.2, 0.3)
+    );
+    fishBody.scale.set(1.4, 0.75, 0.55);
+    var fishTail = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.16, 4), mat('#fb923c', 0.25, 0.2));
+    fishTail.rotation.z = Math.PI / 2;
+    fishTail.position.x = -0.23;
+    hungryIcon.add(fishBody, fishTail);
+    root.add(hungryIcon);
+
+    var heartIcon = new THREE.Group();
+    heartIcon.position.set(0, 1.28, 0.22);
+    var hMat = new THREE.MeshStandardMaterial({
+      color: '#ec4899', emissive: '#db2777', emissiveIntensity: 0.65, roughness: 0.2
+    });
+    var hL = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 10), hMat);
+    hL.position.set(-0.08, 0.05, 0);
+    var hR = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 10), hMat);
+    hR.position.set(0.08, 0.05, 0);
+    var hB = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.22, 4), hMat);
+    hB.rotation.z = Math.PI;
+    hB.rotation.y = Math.PI / 4;
+    hB.position.y = -0.07;
+    heartIcon.add(hL, hR, hB);
+    heartIcon.visible = false;
+    root.add(heartIcon);
+
+    var t = 0;
+    var celebrateT = 0;
+    var curMood = 'hungry';
+
+    return {
+      group: root,
+      setMood: function (mood) {
+        curMood = mood;
+        hungryIcon.visible = mood === 'hungry';
+        heartIcon.visible = mood === 'happy';
+      },
+      triggerCelebrate: function () {
+        celebrateT = 1.6;
+      },
+      update: function (dt, speedRatio) {
+        t += dt;
+        tailPivot.rotation.y = Math.sin(t * 4.5) * 0.48;
+        if (celebrateT > 0) {
+          celebrateT = Math.max(0, celebrateT - dt);
+          bodyGroup.position.y = Math.abs(Math.sin(t * 9.5)) * 0.28;
+          bodyGroup.rotation.y = Math.sin(t * 8.0) * 0.35;
+        } else {
+          bodyGroup.rotation.y = 0;
+          if (speedRatio > 0.05) {
+            var sw = Math.sin(t * 14) * 0.72 * Math.min(1, speedRatio);
+            fl.rotation.x = sw;
+            br.rotation.x = sw;
+            fr.rotation.x = -sw;
+            bl.rotation.x = -sw;
+            bodyGroup.position.y = Math.abs(Math.sin(t * 14)) * 0.07;
+          } else {
+            fl.rotation.x *= 0.8;
+            fr.rotation.x *= 0.8;
+            bl.rotation.x *= 0.8;
+            br.rotation.x *= 0.8;
+            bodyGroup.position.y = (curMood === 'happy' ? Math.abs(Math.sin(t * 4)) * 0.04 : Math.sin(t * 2.5) * 0.015);
+          }
+        }
+        hungryIcon.rotation.y = t * 2.2;
+        hungryIcon.position.y = 1.24 + Math.sin(t * 3.4) * 0.1;
+        heartIcon.rotation.y = t * 2.4;
+        heartIcon.position.y = 1.26 + Math.sin(t * 3.8) * 0.1;
+      }
+    };
+  }
+
   NS.Character = {
     createPlayerMesh: createPlayerMesh,
     createDropShadow: createDropShadow,
     createSparrowMesh: createSparrowMesh,
-    createGrandparentMesh: createGrandparentMesh
+    createGrandparentMesh: createGrandparentMesh,
+    createCatMesh: createCatMesh
   };
 })();
 
@@ -5257,22 +5543,42 @@ html, body {
       chimney.position.set(-1.3, 5.0, -1.0);
       var door = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.0, 1.1), mat('#78350f'));
       door.position.set(2.52, 1.0, 0.7);
+      var doorKnob = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), mat('#fbbf24', { emissive: '#f59e0b', emissiveIntensity: 0.4 }));
+      doorKnob.position.set(2.60, 0.95, 1.05);
       var winMat = mat('#7dd3fc', { emissive: '#38bdf8', emissiveIntensity: 0.35, roughness: 0.2 });
       var win1 = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.05, 1.1), winMat);
       win1.position.set(2.52, 2.0, -1.1);
       var plaque = new THREE.Mesh(
-        new THREE.BoxGeometry(0.16, 0.85, 2.1),
-        new THREE.MeshBasicMaterial({ map: makeSignTexture('ČEGARSKA 2', 'VRAPČANE', '#1e3a8a', '#ffffff', '#fbbf24') })
+        new THREE.BoxGeometry(0.16, 0.92, 2.2),
+        new THREE.MeshBasicMaterial({ map: makeSignTexture('ČEGARSKA 2', 'ENTER • KITTY 🐱', '#1e3a8a', '#ffffff', '#fbbf24') })
       );
-      plaque.position.set(2.56, 2.85, 0.7);
+      plaque.position.set(2.56, 2.95, 0.7);
       for (var fz = -2.2; fz <= 2.2; fz += 1.1) {
+        if (Math.abs(fz - 1.1) < 0.2) continue; // open front doorway path!
         var post = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.8, 0.18), mat('#ffffff'));
         post.position.set(3.2, 0.4, fz);
         h.add(post);
       }
-      h.add(wall, plinth, roof, chimney, door, win1, plaque);
+      h.add(wall, plinth, roof, chimney, door, doorKnob, win1, plaque);
       worldGroup.add(h);
     })();
+
+    // Glowing welcome mat outside Čegarska 2 front door
+    var housePadMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.15, 1.25, 0.16, 20),
+      mat('#f59e0b', { emissive: '#d97706', emissiveIntensity: 0.65 })
+    );
+    housePadMesh.position.set(-3.45, 0.08, 2.9);
+    worldGroup.add(housePadMesh);
+    var housePortal = {
+      x: -3.45,
+      y: 0,
+      z: 2.9,
+      returnX: -2.55,
+      returnY: 0.3,
+      returnZ: 2.9,
+      padMesh: housePadMesh
+    };
 
     // Small Dental Clinic "Dr Zoran" right next to the house!
     (function buildDrZoranClinic() {
@@ -5946,6 +6252,7 @@ html, body {
       bridges: bridges,
       sweepers: sweepers,
       animatedObjects: animatedObjects,
+      housePortal: housePortal,
       factoryPortal: factoryPortal,
       minigamePortals: minigamePortals,
       npcs: npcs,
@@ -6220,9 +6527,256 @@ html, body {
     return ring;
   }
 
+    function createCatFoodMesh() {
+      var fg = new THREE.Group();
+      var can = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.38, 0.38, 0.42, 16),
+        mat('#06b6d4', { emissive: '#0891b2', emissiveIntensity: 0.35, roughness: 0.25 })
+      );
+      var rim = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.41, 0.41, 0.08, 16),
+        mat('#fde047', { emissive: '#f59e0b', emissiveIntensity: 0.5, metalness: 0.5, roughness: 0.2 })
+      );
+      rim.position.y = 0.20;
+      var fish = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.22, 0),
+        mat('#fbbf24', { emissive: '#f59e0b', emissiveIntensity: 0.45 })
+      );
+      fish.scale.set(1.4, 0.7, 0.45);
+      fish.position.set(0, 0.44, 0);
+      var tail = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.16, 4), mat('#fb923c'));
+      tail.rotation.z = Math.PI / 2;
+      tail.position.set(-0.26, 0.44, 0);
+      fg.add(can, rim, fish, tail);
+      return fg;
+    }
+
+    // =========================================================================
+    // SEPARATE COZY INTERIOR: ČEGARSKA 2 HOUSE (Tuxedo Cat + Cat Food Obby!)
+    // =========================================================================
+    function buildHouse(scene) {
+      var hGroup = new THREE.Group();
+      hGroup.visible = false;
+      scene.add(hGroup);
+
+      var platforms = [];
+      var candies = [];
+
+      function addHPlat(cfg) {
+        var w = cfg.w || 4;
+        var h = cfg.h || 1;
+        var d = cfg.d || 4;
+        var x = cfg.x || 0;
+        var y = cfg.y || 0;
+        var z = cfg.z || 0;
+        var material = cfg.material || (cfg.type === 'bounce'
+          ? mat('#ec4899', { roughness: 0.3, emissive: '#be185d', emissiveIntensity: 0.3 })
+          : mat(cfg.color || '#f59e0b'));
+        var mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+        mesh.position.set(x, y - h / 2, z);
+        hGroup.add(mesh);
+
+        if (cfg.trimColor) {
+          var trim = new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, 0.14, d + 0.1), mat(cfg.trimColor));
+          trim.position.set(0, h / 2 - 0.06, 0);
+          mesh.add(trim);
+        }
+        if (cfg.type === 'bounce') {
+          var ring = new THREE.Mesh(
+            new THREE.CylinderGeometry(Math.min(w, d) * 0.34, Math.min(w, d) * 0.40, 0.14, 16),
+            mat('#fde047', { emissive: '#f59e0b', emissiveIntensity: 0.45 })
+          );
+          ring.position.set(0, h / 2 + 0.07, 0);
+          mesh.add(ring);
+        }
+        var p = {
+          id: 'hp_' + platforms.length,
+          type: cfg.type || 'static',
+          x: x, y: y, z: z, w: w, h: h, d: d,
+          baseX: x, baseY: y, baseZ: z,
+          prevX: x, prevY: y, prevZ: z,
+          dx: 0, dy: 0, dz: 0,
+          moveAxis: cfg.moveAxis || null,
+          moveAmp: cfg.moveAmp || 0,
+          moveSpeed: cfg.moveSpeed || 1,
+          movePhase: cfg.movePhase || 0,
+          active: true,
+          mesh: mesh
+        };
+        platforms.push(p);
+        return p;
+      }
+
+      // Cozy hardwood floor (24 x 24, X: -12..12, Z: -11..13)
+      var woodTex = makeCheckerTexture('#f5deb3', '#e6c28b', 10);
+      woodTex.repeat.set(4, 4);
+      addHPlat({
+        x: 0, y: 0, z: 1, w: 24, h: 1.4, d: 24,
+        material: new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.6 })
+      });
+
+      // Warm cream walls
+      var wallMat = mat('#fef9c3', { roughness: 0.72 });
+      [
+        { x: 0, z: -11.2, w: 24.8, d: 0.8 },
+        { x: 0, z: 13.2, w: 24.8, d: 0.8 },
+        { x: -12.2, z: 1, w: 0.8, d: 24.8 },
+        { x: 12.2, z: 1, w: 0.8, d: 24.8 }
+      ].forEach(function (wc) {
+        var wall = new THREE.Mesh(new THREE.BoxGeometry(wc.w, 8.8, wc.d), wallMat);
+        wall.position.set(wc.x, 4.4, wc.z);
+        hGroup.add(wall);
+      });
+
+      // Overhead banner sign
+      var banner = new THREE.Mesh(
+        new THREE.BoxGeometry(10.6, 2.1, 0.28),
+        new THREE.MeshBasicMaterial({ map: makeSignTexture('ČEGARSKA 2 • KITTY’S HOME', 'CLIMB FOR CAT FOOD ON TOP SHELF 🐟', '#1e3a8a', '#ffffff', '#fde047') })
+      );
+      banner.position.set(0, 6.8, -10.65);
+      hGroup.add(banner);
+
+      // Sunlit window + cozy rug
+      var winFrame = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.8, 0.25), mat('#78350f'));
+      winFrame.position.set(1.2, 4.2, -10.72);
+      var winGlass = new THREE.Mesh(new THREE.BoxGeometry(3.6, 2.3, 0.28), mat('#bae6fd', { emissive: '#38bdf8', emissiveIntensity: 0.35 }));
+      winGlass.position.set(1.2, 4.2, -10.70);
+      hGroup.add(winFrame, winGlass);
+
+      var rugOuter = new THREE.Mesh(new THREE.CylinderGeometry(4.1, 4.1, 0.05, 28), mat('#fb7185', { roughness: 0.85 }));
+      rugOuter.position.set(0, 0.025, 1.0);
+      var rugInner = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.7, 0.06, 24), mat('#fef08a', { roughness: 0.85 }));
+      rugInner.position.set(0, 0.03, 1.0);
+      hGroup.add(rugOuter, rugInner);
+
+      // Living-Room Furniture Obby Path -> High Kitchen Shelf!
+      // 1. Footstool Ottoman
+      addHPlat({ x: -7.2, y: 0.75, z: 6.2, w: 3.4, d: 3.2, color: '#f59e0b', trimColor: '#fef3c7' });
+      // 2. Teal Sofa + decorative backrest on outer left edge
+      addHPlat({ x: -7.2, y: 1.35, z: 1.6, w: 4.0, d: 4.8, color: '#0d9488', trimColor: '#5eead4' });
+      var sofaBack = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.2, 4.8), mat('#0f766e'));
+      sofaBack.position.set(-8.85, 1.95, 1.6);
+      hGroup.add(sofaBack);
+      // 3. Bouncy Armchair Cushion
+      addHPlat({ type: 'bounce', x: -7.2, y: 1.5, z: -3.4, w: 3.8, d: 3.8 });
+      // 4. Tall Wooden Bookshelf + decorative book spines
+      addHPlat({ x: -6.8, y: 2.8, z: -8.0, w: 4.8, d: 3.8, color: '#92400e', trimColor: '#fde68a' });
+      ['#ef4444', '#3b82f6', '#22c55e', '#eab308'].forEach(function (bc, bi) {
+        var bk = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.85, 0.5), mat(bc));
+        bk.position.set(-8.2 + bi * 0.7, 1.5, -6.15);
+        hGroup.add(bk);
+      });
+      // 5. Floating Sky Wall Shelf (gentle moving bridge)
+      addHPlat({
+        type: 'moving', moveAxis: 'x', moveAmp: 1.2, moveSpeed: 0.95, movePhase: 0,
+        x: -0.8, y: 3.1, z: -8.4, w: 4.4, d: 3.4, color: '#38bdf8', trimColor: '#e0f2fe'
+      });
+      // 6. High Kitchen Counter & Top Shelf (Cat Food Goal!)
+      addHPlat({ x: 5.8, y: 3.5, z: -8.2, w: 5.6, d: 4.4, color: '#f8fafc', trimColor: '#d97706' });
+      var fridgeSign = new THREE.Mesh(
+        new THREE.BoxGeometry(3.4, 0.9, 0.2),
+        new THREE.MeshBasicMaterial({ map: makeSignTexture('CAT FOOD 🐟', 'TOP SHELF', '#0369a1', '#ffffff', '#fde047') })
+      );
+      fridgeSign.position.set(5.8, 2.2, -5.9);
+      hGroup.add(fridgeSign);
+      // 7. Dining Table (easy step down to rug)
+      addHPlat({ x: 7.4, y: 1.35, z: 0.2, w: 4.4, d: 5.0, color: '#b45309', trimColor: '#fef3c7' });
+
+      // 3 Indoor Bonus Candies on Furniture
+      var candyCols = ['#ff4d8d', '#38bdf8', '#fde047'];
+      [
+        [-7.2, 2.2, 1.6],
+        [-6.8, 3.65, -8.0],
+        [7.4, 2.2, 0.2]
+      ].forEach(function (sp, idx) {
+        var cg = new THREE.Group();
+        cg.position.set(sp[0], sp[1], sp[2]);
+        var col = candyCols[idx % candyCols.length];
+        var body = new THREE.Mesh(new THREE.SphereGeometry(0.4, 12, 10), mat(col, { emissive: col, emissiveIntensity: 0.35, roughness: 0.2 }));
+        body.scale.set(1.25, 0.85, 0.85);
+        var wMat = mat('#fef08a', { roughness: 0.3 });
+        var wL = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.35, 6), wMat);
+        wL.rotation.z = -Math.PI / 2; wL.position.x = -0.58;
+        var wR = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.35, 6), wMat);
+        wR.rotation.z = Math.PI / 2; wR.position.x = 0.58;
+        cg.add(body, wL, wR);
+        hGroup.add(cg);
+        candies.push({ id: 'house_candy_' + idx, x: sp[0], y: sp[1], z: sp[2], baseY: sp[1], active: true, collected: false, mesh: cg });
+      });
+
+      // Collectible 3D Cat Food on High Kitchen Shelf
+      var catFoodMesh = createCatFoodMesh();
+      catFoodMesh.position.set(6.2, 4.35, -8.2);
+      hGroup.add(catFoodMesh);
+      var catFood = { x: 6.2, y: 4.35, z: -8.2, baseY: 4.35, taken: false, mesh: catFoodMesh };
+
+      // Cat Bowl on the rug
+      var bowlGroup = new THREE.Group();
+      bowlGroup.position.set(1.6, 0, 1.4);
+      var bowlBase = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.48, 0.24, 16), mat('#0284c7'));
+      bowlBase.position.y = 0.12;
+      var bowlFoodMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.42, 0.10, 14), mat('#d97706', { emissive: '#f59e0b', emissiveIntensity: 0.35 }));
+      bowlFoodMesh.position.y = 0.23;
+      bowlFoodMesh.visible = false;
+      var bowlRing = createTrophyRingMesh();
+      bowlRing.position.y = 0.05;
+      bowlRing.visible = false;
+      bowlGroup.add(bowlBase, bowlFoodMesh, bowlRing);
+      hGroup.add(bowlGroup);
+
+      // Black-and-white Tuxedo Cat!
+      var cat = NS.Character.createCatMesh();
+      cat.group.position.set(0.2, 0, 0.8);
+      hGroup.add(cat.group);
+
+      // Playable Red Yarn Ball!
+      var yarnGroup = new THREE.Group();
+      yarnGroup.position.set(-1.6, 0.34, 2.4);
+      var yCore = new THREE.Mesh(new THREE.SphereGeometry(0.34, 14, 12), mat('#ef4444', { emissive: '#b91c1c', emissiveIntensity: 0.25, roughness: 0.6 }));
+      var yBand1 = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.04, 6, 16), mat('#fca5a5'));
+      var yBand2 = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.04, 6, 16), mat('#dc2626'));
+      yBand2.rotation.y = Math.PI / 2;
+      yarnGroup.add(yCore, yBand1, yBand2);
+      hGroup.add(yarnGroup);
+      var yarnBall = { x: -1.6, y: 0.34, z: 2.4, vx: 0, vz: 0, mesh: yarnGroup };
+
+      // Exit Front Door back to Yard
+      var exitDoor = new THREE.Group();
+      exitDoor.position.set(0, 0, 12.6);
+      var eFrame = new THREE.Mesh(new THREE.BoxGeometry(3.8, 4.2, 0.5), mat('#78350f'));
+      eFrame.position.y = 2.1;
+      var eSign = new THREE.Mesh(
+        new THREE.BoxGeometry(3.6, 0.95, 0.24),
+        new THREE.MeshBasicMaterial({ map: makeSignTexture('EXIT TO YARD', 'NAZAD U DVORIŠTE', '#065f46', '#ffffff', '#fde047') })
+      );
+      eSign.position.set(0, 3.85, -0.3);
+      exitDoor.add(eFrame, eSign);
+      hGroup.add(exitDoor);
+
+      var exitPadMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.35, 1.45, 0.18, 20),
+        mat('#22c55e', { emissive: '#16a34a', emissiveIntensity: 0.65 })
+      );
+      exitPadMesh.position.set(0, 0.09, 9.8);
+      hGroup.add(exitPadMesh);
+
+      return {
+        group: hGroup,
+        platforms: platforms,
+        candies: candies,
+        catFood: catFood,
+        cat: cat,
+        yarnBall: yarnBall,
+        bowl: { x: 1.6, y: 0, z: 1.4, ringMesh: bowlRing, foodMesh: bowlFoodMesh },
+        exitPad: { x: 0, y: 0, z: 9.8, mesh: exitPadMesh }
+      };
+    }
+
   NS.World = {
     build: buildWorld,
     buildFactory: buildFactory,
+    buildHouse: buildHouse,
+    createCatFoodMesh: createCatFoodMesh,
     createTrophyMesh: createTrophyMesh,
     createTrophyRingMesh: createTrophyRingMesh
   };
@@ -6245,7 +6799,8 @@ html, body {
     2: { sky: new THREE.Color('#60a5fa'), fog: new THREE.Color('#dbeafe') },
     3: { sky: new THREE.Color('#0f172a'), fog: new THREE.Color('#1e293b') },
     4: { sky: new THREE.Color('#38bdf8'), fog: new THREE.Color('#bbf7d0') },
-    factory: { sky: new THREE.Color('#f9a8d4'), fog: new THREE.Color('#fce7f3') }
+    factory: { sky: new THREE.Color('#f9a8d4'), fog: new THREE.Color('#fce7f3') },
+    house: { sky: new THREE.Color('#fef3c7'), fog: new THREE.Color('#fef9c3') }
   };
 
   function createEngine(canvas, callbacks) {
@@ -6270,6 +6825,82 @@ html, body {
 
     var world = NS.World.build(scene);
     var factoryWorld = NS.World.buildFactory(scene);
+    var houseWorld = NS.World.buildHouse(scene);
+    var carriedFoodMesh = NS.World.createCatFoodMesh();
+    carriedFoodMesh.scale.setScalar(0.68);
+    carriedFoodMesh.visible = false;
+    scene.add(carriedFoodMesh);
+
+    // Reusable offscreen 3D portrait renderer (zero extra WebGL contexts)
+    var PREVIEW_SIZE = 256;
+    var previewRT = new THREE.WebGLRenderTarget(PREVIEW_SIZE, PREVIEW_SIZE, {
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      format: THREE.RGBAFormat
+    });
+    var previewScene = new THREE.Scene();
+    previewScene.add(new THREE.HemisphereLight('#ffffff', '#cbd5e1', 1.05));
+    var previewDir = new THREE.DirectionalLight('#fffbeb', 1.05);
+    previewDir.position.set(2.4, 4.2, 3.8);
+    previewScene.add(previewDir);
+    var previewCam = new THREE.PerspectiveCamera(34, 1, 0.1, 20);
+    previewCam.position.set(0.58, 1.08, 3.45);
+    previewCam.lookAt(0, 0.94, 0);
+    var previewPixels = new Uint8Array(PREVIEW_SIZE * PREVIEW_SIZE * 4);
+    var previewCanvas = document.createElement('canvas');
+    previewCanvas.width = PREVIEW_SIZE;
+    previewCanvas.height = PREVIEW_SIZE;
+    var previewCtx = previewCanvas.getContext('2d');
+    var previewImgData = previewCtx.createImageData(PREVIEW_SIZE, PREVIEW_SIZE);
+    var previewCache = {};
+
+    function renderCharacterPreview(profile, hatId) {
+      if (!profile) return '';
+      var hatKey = hatId || 'none';
+      var cacheKey = [
+        profile.id || 'custom',
+        profile.outfitColor || '',
+        profile.accentColor || '',
+        profile.shoeColor || '',
+        profile.skinColor || '',
+        profile.hairColor || '',
+        profile.hairStyle || '',
+        hatKey
+      ].join('|');
+      if (previewCache[cacheKey]) return previewCache[cacheKey];
+
+      var charMesh = NS.Character.createPlayerMesh(profile, hatKey);
+      charMesh.updateAnimation(0.01, 0, true, 0, false);
+      charMesh.group.rotation.y = 0.08;
+      previewScene.add(charMesh.group);
+
+      var prevTarget = renderer.getRenderTarget();
+      var prevClear = new THREE.Color();
+      renderer.getClearColor(prevClear);
+      var prevAlpha = renderer.getClearAlpha();
+
+      renderer.setRenderTarget(previewRT);
+      renderer.setClearColor(0x000000, 0);
+      renderer.clear();
+      renderer.render(previewScene, previewCam);
+      renderer.readRenderTargetPixels(previewRT, 0, 0, PREVIEW_SIZE, PREVIEW_SIZE, previewPixels);
+
+      renderer.setRenderTarget(prevTarget);
+      renderer.setClearColor(prevClear, prevAlpha);
+      previewScene.remove(charMesh.group);
+
+      // Flip WebGL bottom-up rows to 2D top-down canvas rows
+      var rowBytes = PREVIEW_SIZE * 4;
+      for (var y = 0; y < PREVIEW_SIZE; y++) {
+        var srcOffset = (PREVIEW_SIZE - 1 - y) * rowBytes;
+        var dstOffset = y * rowBytes;
+        previewImgData.data.set(previewPixels.subarray(srcOffset, srcOffset + rowBytes), dstOffset);
+      }
+      previewCtx.putImageData(previewImgData, 0, 0);
+      var url = previewCanvas.toDataURL('image/png');
+      previewCache[cacheKey] = url;
+      return url;
+    }
     var shadowMesh = NS.Character.createDropShadow();
     scene.add(shadowMesh);
     var sparrow = NS.Character.createSparrowMesh();
@@ -6329,19 +6960,33 @@ html, body {
       currentZone: 1,
       activeBridgeId: null,
       nearFactoryPortal: false,
+      nearHousePortal: false,
+      nearHouseCat: false,
+      carryingCatFood: false,
+      houseCatFedThisVisit: false,
       nearNpcId: null,
       nearMinigameId: null,
       victoryTriggered: false
     };
+
+    var catState = { x: 0.2, z: 0.8, yaw: 0, yarnCatches: 0, speedRatio: 0 };
 
     var trailTimer = 0;
     var timeElapsed = 0;
     var activeGatePromptId = null;
     var bridgeCooldown = 0;
     var factoryPortalCooldown = 0;
+    var housePortalCooldown = 0;
     var machinePromptCooldown = 0;
     var npcCooldown = 0;
     var minigamePortalCooldown = 0;
+    var latchedMinigamePortalId = null;
+    var factoryEntryLatched = false;
+    var factoryExitLatched = false;
+    var houseEntryLatched = false;
+    var houseExitLatched = false;
+    var latchedNpcId = null;
+    var machinePadLatched = false;
     var worldTrophies = [];
     var trophySeq = 0;
     var lastTrophyGameId = null;
@@ -6490,6 +7135,13 @@ html, body {
       });
       factoryWorld.machinePad.mesh.material.color.set(playerProgress.factoryMachineSolved ? '#22c55e' : '#38bdf8');
 
+      // Sync house candies
+      houseWorld.candies.forEach(function (c) {
+        c.collected = playerProgress.collectedCandies.indexOf(c.id) >= 0;
+        c.active = true;
+        c.mesh.visible = !c.collected;
+      });
+
       // Sync grandparents & yard candies
       world.npcs.forEach(function (npc) {
         npc.solved = npc.id === 'npc_zoran' ? !!playerProgress.zoranGiftSolved : !!playerProgress.borinkaGiftSolved;
@@ -6511,7 +7163,18 @@ html, body {
       state.mode = 'main';
       world.group.visible = true;
       factoryWorld.group.visible = false;
+      houseWorld.group.visible = false;
+      carriedFoodMesh.visible = false;
+      state.carryingCatFood = false;
+      state.houseCatFedThisVisit = false;
       sparrow.group.visible = true;
+      latchedMinigamePortalId = null;
+      factoryEntryLatched = false;
+      factoryExitLatched = false;
+      houseEntryLatched = false;
+      houseExitLatched = false;
+      latchedNpcId = null;
+      machinePadLatched = false;
       state.victoryTriggered = false;
       state.celebrating = false;
       state.running = true;
@@ -6532,17 +7195,48 @@ html, body {
       if (state.mode === 'factory') {
         cx = Math.max(-12.6, Math.min(12.6, cx));
         cz = Math.max(-12.6, Math.min(16.6, cz));
+      } else if (state.mode === 'house') {
+        cx = Math.max(-10.6, Math.min(10.6, cx));
+        cz = Math.max(-9.6, Math.min(11.6, cz));
       }
       camera.position.set(cx, state.y + vert, cz);
       camera.lookAt(state.x, state.y + 1.25, state.z - 1.2);
     }
 
+    function latchNearbyPortals() {
+      for (var i = 0; i < world.minigamePortals.length; i++) {
+        var mgp = world.minigamePortals[i];
+        if (Math.hypot(state.x - mgp.padX, state.z - mgp.padZ) < 2.45 && Math.abs(state.y - mgp.y) < 1.8) {
+          latchedMinigamePortalId = mgp.id;
+        }
+      }
+      var fp = world.factoryPortal;
+      if (Math.hypot(state.x - fp.x, state.z - fp.z) < 2.8 && Math.abs(state.y - fp.y) < 1.8) {
+        factoryEntryLatched = true;
+      }
+      var hp = world.housePortal;
+      if (Math.hypot(state.x - hp.x, state.z - hp.z) < 2.6 && Math.abs(state.y - hp.y) < 1.8) {
+        houseEntryLatched = true;
+      }
+      for (var j = 0; j < world.npcs.length; j++) {
+        var npc = world.npcs[j];
+        if (Math.hypot(state.x - npc.padX, state.z - npc.padZ) < 2.3 && Math.abs(state.y - npc.y) < 1.6) {
+          latchedNpcId = npc.id;
+        }
+      }
+      var mp = factoryWorld.machinePad;
+      if (state.mode === 'factory' && Math.hypot(state.x - mp.x, state.z - mp.z) < 2.5 && Math.abs(state.y - mp.y) < 1.6) {
+        machinePadLatched = true;
+      }
+    }
+
     function requestEnterFactory() {
       if (state.mode === 'factory') return;
+      factoryEntryLatched = true;
       if (playerProgress && playerProgress.factoryUnlocked) {
         enterFactory();
       } else {
-        factoryPortalCooldown = 1.6;
+        factoryPortalCooldown = 0.6;
         openGatePuzzle({
           id: 'factoryEntry',
           titleKey: 'factoryEntryTitle',
@@ -6557,12 +7251,19 @@ html, body {
       bankUncollectedTrophies(true);
       state.mode = 'factory';
       world.group.visible = false;
+      houseWorld.group.visible = false;
       factoryWorld.group.visible = true;
       sparrow.group.visible = false;
+      carriedFoodMesh.visible = false;
+      state.carryingCatFood = false;
+      state.nearHouseCat = false;
+      state.nearHousePortal = false;
       state.activeBridgeId = null;
       if (callbacks.onBridgeBanner) callbacks.onBridgeBanner(null);
       state.nearFactoryPortal = false;
-      factoryPortalCooldown = 1.4;
+      factoryExitLatched = false;
+      machinePadLatched = false;
+      factoryPortalCooldown = 0.8;
       state.x = 0;
       state.y = 0.4;
       state.z = 7.4;
@@ -6585,13 +7286,14 @@ html, body {
     }
 
     function exitFactory() {
-      if (state.mode === 'main') return;
+      if (state.mode !== 'factory') return;
       bankUncollectedTrophies(true);
       state.mode = 'main';
       factoryWorld.group.visible = false;
       world.group.visible = true;
       sparrow.group.visible = true;
-      factoryPortalCooldown = 1.8;
+      factoryEntryLatched = true;
+      factoryPortalCooldown = 0.8;
       var fp = world.factoryPortal;
       state.x = fp.returnX;
       state.y = fp.returnY;
@@ -6614,11 +7316,152 @@ html, body {
       if (callbacks.onHudUpdate) callbacks.onHudUpdate();
     }
 
+    function enterHouse() {
+      if (state.mode === 'house') return;
+      bankUncollectedTrophies(true);
+      state.mode = 'house';
+      world.group.visible = false;
+      factoryWorld.group.visible = false;
+      houseWorld.group.visible = true;
+      sparrow.group.visible = false;
+      state.activeBridgeId = null;
+      if (callbacks.onBridgeBanner) callbacks.onBridgeBanner(null);
+      state.nearFactoryPortal = false;
+      state.nearHousePortal = false;
+      state.nearHouseCat = false;
+      state.carryingCatFood = false;
+      state.houseCatFedThisVisit = false;
+      carriedFoodMesh.visible = false;
+      houseWorld.catFood.taken = false;
+      houseWorld.catFood.mesh.visible = true;
+      houseWorld.bowl.foodMesh.visible = false;
+      houseWorld.bowl.ringMesh.visible = false;
+      houseWorld.cat.setMood('hungry');
+      catState.x = 0.2;
+      catState.z = 0.8;
+      catState.yaw = 0;
+      catState.yarnCatches = 0;
+      catState.speedRatio = 0;
+      houseWorld.cat.group.position.set(catState.x, 0, catState.z);
+      houseWorld.yarnBall.x = -1.6;
+      houseWorld.yarnBall.z = 2.4;
+      houseWorld.yarnBall.vx = 0;
+      houseWorld.yarnBall.vz = 0;
+      houseWorld.yarnBall.mesh.position.set(-1.6, 0.34, 2.4);
+      houseExitLatched = false;
+      housePortalCooldown = 0.8;
+
+      state.x = 0;
+      state.y = 0.4;
+      state.z = 6.2;
+      state.vx = 0;
+      state.vy = 0;
+      state.vz = 0;
+      state.grounded = true;
+      state.lastGroundedY = 0;
+      state.fallSoundPlayed = false;
+      state.camYaw = 0;
+      state.camPitch = 0.36;
+      state.yaw = Math.PI;
+      snapCameraToPlayer();
+      NS.Audio.portal();
+      NS.Audio.meow();
+      if (callbacks.onModeChanged) callbacks.onModeChanged('house');
+      if (callbacks.onToast) callbacks.onToast(NS.I18N.t('houseWelcome', { name: playerProfile.name }));
+      if (callbacks.onHudUpdate) callbacks.onHudUpdate();
+    }
+
+    function exitHouse() {
+      if (state.mode !== 'house') return;
+      bankUncollectedTrophies(true);
+      state.mode = 'main';
+      houseWorld.group.visible = false;
+      world.group.visible = true;
+      sparrow.group.visible = true;
+      carriedFoodMesh.visible = false;
+      state.carryingCatFood = false;
+      state.nearHouseCat = false;
+      houseEntryLatched = true;
+      housePortalCooldown = 0.6;
+      var hp = world.housePortal;
+      state.x = hp.returnX;
+      state.y = hp.returnY;
+      state.z = hp.returnZ;
+      state.vx = 0;
+      state.vy = 0;
+      state.vz = 0;
+      state.grounded = true;
+      state.lastGroundedY = hp.returnY;
+      state.fallSoundPlayed = false;
+      state.camYaw = 0;
+      state.camPitch = 0.38;
+      state.yaw = Math.PI;
+      snapCameraToPlayer();
+      NS.Audio.portal();
+      if (callbacks.onModeChanged) callbacks.onModeChanged('main');
+      if (callbacks.onHudUpdate) callbacks.onHudUpdate();
+    }
+
+    function petHouseCat() {
+      if (state.mode !== 'house') return;
+      houseWorld.cat.triggerCelebrate();
+      NS.Audio.purr();
+      NS.Audio.meow();
+      spawnParticles(catState.x, 0.9, catState.z, 18, ['#f472b6', '#fde047', '#ffffff'], 4.5);
+      // Give yarn a playful tap toward center
+      var yb = houseWorld.yarnBall;
+      yb.vx = (Math.random() - 0.5) * 6.5;
+      yb.vz = (Math.random() - 0.5) * 6.5;
+      if (callbacks.onToast) callbacks.onToast(NS.I18N.t('petCatToast'));
+    }
+
+    function feedHouseCat() {
+      if (state.mode !== 'house' || !state.carryingCatFood) return false;
+      state.carryingCatFood = false;
+      state.houseCatFedThisVisit = true;
+      carriedFoodMesh.visible = false;
+      houseWorld.bowl.foodMesh.visible = true;
+      houseWorld.bowl.ringMesh.visible = false;
+      houseWorld.cat.setMood('happy');
+      houseWorld.cat.triggerCelebrate();
+      catState.x = houseWorld.bowl.x - 0.95;
+      catState.z = houseWorld.bowl.z;
+      catState.yaw = Math.PI / 2;
+      houseWorld.cat.group.position.set(catState.x, 0, catState.z);
+      houseWorld.cat.group.rotation.y = catState.yaw;
+
+      NS.Audio.purr();
+      NS.Audio.meow();
+      NS.Audio.victoryFanfare();
+      spawnParticles(catState.x, 1.1, catState.z, 34, ['#ec4899', '#fde047', '#38bdf8', '#ffffff'], 6.5);
+
+      var prevFed = playerProgress.catFedCount || 0;
+      playerProgress.catFedCount = prevFed + 1;
+      if (prevFed === 0) {
+        for (var i = 0; i < 2; i++) {
+          var sId = 'house_cat_star_' + i;
+          if (playerProgress.collectedStars.indexOf(sId) < 0) playerProgress.collectedStars.push(sId);
+          var cId = 'house_cat_candy_' + i;
+          if (playerProgress.collectedCandies.indexOf(cId) < 0) playerProgress.collectedCandies.push(cId);
+        }
+      }
+      playerProgress.pendingTrophies = (playerProgress.pendingTrophies || 0) + 1;
+      NS.Players.saveProgress(playerProfile.id, playerProgress);
+      checkCosmeticUnlocks(playerProgress.collectedStars.length, playerProgress.collectedCandies.length, playerProgress.catFedCount);
+      throwPendingTrophies('house_cat');
+      if (callbacks.onToast) callbacks.onToast(NS.I18N.t('catFedToast'));
+      if (callbacks.onHudUpdate) callbacks.onHudUpdate();
+      return true;
+    }
+
     function teleportToCheckpoint(idx, silent) {
       bankUncollectedTrophies(true);
-      if (state.mode === 'factory') {
+      if (state.mode !== 'main') {
         state.mode = 'main';
         factoryWorld.group.visible = false;
+        houseWorld.group.visible = false;
+        carriedFoodMesh.visible = false;
+        state.carryingCatFood = false;
         world.group.visible = true;
         sparrow.group.visible = true;
         if (callbacks.onModeChanged) callbacks.onModeChanged('main');
@@ -6745,7 +7588,8 @@ html, body {
     function updatePlatforms(dt) {
       var speedMult = physicsCfg ? physicsCfg.obstacleSpeed : 1.0;
       var glassDelay = physicsCfg ? physicsCfg.glassDelay : 1.5;
-      var activePlats = state.mode === 'factory' ? factoryWorld.platforms : world.platforms;
+      var activePlats = state.mode === 'factory' ? factoryWorld.platforms
+        : (state.mode === 'house' ? houseWorld.platforms : world.platforms);
 
       for (var i = 0; i < activePlats.length; i++) {
         var p = activePlats[i];
@@ -6800,6 +7644,99 @@ html, body {
           var fao = factoryWorld.animatedObjects[fa];
           if (fao.rotSpeed) fao.mesh.rotation.y += dt * fao.rotSpeed;
         }
+        updateWorldTrophies(dt);
+        return;
+      }
+
+      if (state.mode === 'house') {
+        for (var hc = 0; hc < houseWorld.candies.length; hc++) {
+          var hcnd = houseWorld.candies[hc];
+          if (hcnd.active && !hcnd.collected) {
+            hcnd.mesh.rotation.y = timeElapsed * 2.6 + hc;
+            hcnd.mesh.position.y = hcnd.baseY + Math.sin(timeElapsed * 3.4 + hc) * 0.16;
+          }
+        }
+        if (!houseWorld.catFood.taken) {
+          houseWorld.catFood.mesh.rotation.y = timeElapsed * 2.2;
+          houseWorld.catFood.mesh.position.y = houseWorld.catFood.baseY + Math.sin(timeElapsed * 3.0) * 0.16;
+        }
+        if (state.carryingCatFood) {
+          carriedFoodMesh.visible = true;
+          carriedFoodMesh.position.set(state.x, state.y + 2.25 + Math.sin(timeElapsed * 4.5) * 0.08, state.z);
+          carriedFoodMesh.rotation.y = timeElapsed * 2.8;
+        } else {
+          carriedFoodMesh.visible = false;
+        }
+        if (houseWorld.bowl.ringMesh.visible) {
+          var bPulse = 1 + Math.sin(timeElapsed * 4.6) * 0.16;
+          houseWorld.bowl.ringMesh.scale.set(bPulse, bPulse, 1);
+        }
+
+        // Yarn ball physics
+        var yb = houseWorld.yarnBall;
+        yb.x += yb.vx * dt;
+        yb.z += yb.vz * dt;
+        if (yb.x < -5.2) { yb.x = -5.2; yb.vx = Math.abs(yb.vx) * 0.7; }
+        if (yb.x > 5.2) { yb.x = 5.2; yb.vx = -Math.abs(yb.vx) * 0.7; }
+        if (yb.z < -4.8) { yb.z = -4.8; yb.vz = Math.abs(yb.vz) * 0.7; }
+        if (yb.z > 7.6) { yb.z = 7.6; yb.vz = -Math.abs(yb.vz) * 0.7; }
+        var damp = Math.pow(0.28, dt);
+        yb.vx *= damp;
+        yb.vz *= damp;
+        if (Math.hypot(yb.vx, yb.vz) < 0.05) { yb.vx = 0; yb.vz = 0; }
+        yb.mesh.position.set(yb.x, yb.y, yb.z);
+        yb.mesh.rotation.z -= yb.vx * dt * 2.5;
+        yb.mesh.rotation.x += yb.vz * dt * 2.5;
+
+        // Black & white tuxedo cat chases yarn or watches carried cat food!
+        var ybSpeed = Math.hypot(yb.vx, yb.vz);
+        var dCatYarn = Math.hypot(yb.x - catState.x, yb.z - catState.z);
+        var catTargetX = catState.x;
+        var catTargetZ = catState.z;
+        var shouldChase = false;
+        if (state.carryingCatFood && Math.hypot(state.x - catState.x, state.z - catState.z) > 1.8) {
+          catTargetX = state.x;
+          catTargetZ = state.z;
+          shouldChase = Math.hypot(state.x - catState.x, state.z - catState.z) < 9.0;
+        } else if (ybSpeed > 0.35 || dCatYarn > 1.35) {
+          catTargetX = yb.x;
+          catTargetZ = yb.z;
+          shouldChase = dCatYarn > 0.65 && yb.x >= -5.5 && yb.x <= 5.5 && yb.z >= -5.2 && yb.z <= 8.0;
+        }
+        if (shouldChase) {
+          var cdx = catTargetX - catState.x;
+          var cdz = catTargetZ - catState.z;
+          var cd = Math.hypot(cdx, cdz) || 1;
+          var cSpd = Math.min(4.2 * dt, cd * 0.65);
+          catState.x = Math.max(-5.2, Math.min(5.2, catState.x + (cdx / cd) * cSpd));
+          catState.z = Math.max(-4.8, Math.min(7.6, catState.z + (cdz / cd) * cSpd));
+          catState.yaw = Math.atan2(cdx, cdz);
+          catState.speedRatio = 1.0;
+        } else {
+          catState.speedRatio = 0;
+        }
+        if (!state.carryingCatFood && dCatYarn < 0.85 && ybSpeed > 0.85) {
+          yb.vx = (Math.random() - 0.5) * 4.5;
+          yb.vz = (Math.random() - 0.5) * 4.5;
+          houseWorld.cat.triggerCelebrate();
+          NS.Audio.meow();
+          spawnParticles(catState.x, 0.8, catState.z, 12, ['#f472b6', '#fde047'], 4);
+          catState.yarnCatches += 1;
+          if (catState.yarnCatches === 3 && playerProgress && !playerProgress.yarnBonusEarned) {
+            playerProgress.yarnBonusEarned = true;
+            var yId = 'house_yarn_candy_0';
+            if (playerProgress.collectedCandies.indexOf(yId) < 0) {
+              playerProgress.collectedCandies.push(yId);
+            }
+            NS.Players.saveProgress(playerProfile.id, playerProgress);
+            NS.Audio.candy();
+            if (callbacks.onToast) callbacks.onToast(NS.I18N.t('yarnRewardToast'));
+            if (callbacks.onHudUpdate) callbacks.onHudUpdate();
+          }
+        }
+        houseWorld.cat.group.position.set(catState.x, 0, catState.z);
+        houseWorld.cat.group.rotation.y = catState.yaw;
+        houseWorld.cat.update(dt, catState.speedRatio);
         updateWorldTrophies(dt);
         return;
       }
@@ -7004,6 +7941,7 @@ html, body {
       var nextZ = state.z + state.vz * dt;
 
       if (factoryPortalCooldown > 0) factoryPortalCooldown -= dt;
+      if (housePortalCooldown > 0) housePortalCooldown -= dt;
       if (machinePromptCooldown > 0) machinePromptCooldown -= dt;
       if (npcCooldown > 0) npcCooldown -= dt;
       if (minigamePortalCooldown > 0) minigamePortalCooldown -= dt;
@@ -7035,17 +7973,22 @@ html, body {
             }
           }
         }
-      } else {
+      } else if (state.mode === 'factory') {
         // Clamp inside factory house walls (-12.5..12.5 in X, -12.5..16.5 in Z)
         nextX = Math.max(-12.5, Math.min(12.5, nextX));
         nextZ = Math.max(-12.5, Math.min(16.5, nextZ));
+      } else if (state.mode === 'house') {
+        // Clamp inside cozy Čegarska 2 house walls (-10.8..10.8 in X, -9.8..11.8 in Z)
+        nextX = Math.max(-10.8, Math.min(10.8, nextX));
+        nextZ = Math.max(-9.8, Math.min(11.8, nextZ));
       }
 
       // Platform swept landing + side wall bump
       var landedPlatform = null;
       var bestShadowY = -999;
       var padGrace = physicsCfg ? physicsCfg.padGrace : 0.14;
-      var activePlats = state.mode === 'factory' ? factoryWorld.platforms : world.platforms;
+      var activePlats = state.mode === 'factory' ? factoryWorld.platforms
+        : (state.mode === 'house' ? houseWorld.platforms : world.platforms);
 
       for (var pi = 0; pi < activePlats.length; pi++) {
         var p = activePlats[pi];
@@ -7132,6 +8075,8 @@ html, body {
       if (state.y < -5.8) {
         if (state.mode === 'factory') {
           state.x = 0; state.y = 0.5; state.z = 8.0; state.vy = 0;
+        } else if (state.mode === 'house') {
+          state.x = 0; state.y = 0.5; state.z = 6.2; state.vy = 0;
         } else {
           respawnAtCheckpoint();
         }
@@ -7154,11 +8099,19 @@ html, body {
             collectCandy(candy);
           }
         }
-        // Magic Candy Machine pad
+        // Magic Candy Machine pad (exit-before-reenter latch)
         var mp = factoryWorld.machinePad;
-        if (!playerProgress.factoryMachineSolved && machinePromptCooldown <= 0 &&
-            Math.hypot(state.x - mp.x, state.z - mp.z) < 1.65 && Math.abs(state.y - mp.y) < 1.2) {
-          machinePromptCooldown = 1.6;
+        var dMach = Math.hypot(state.x - mp.x, state.z - mp.z);
+        if (dMach > 2.5) {
+          machinePadLatched = false;
+        }
+        if (mp.mesh && mp.mesh.material) {
+          mp.mesh.material.emissiveIntensity = (machinePadLatched && !playerProgress.factoryMachineSolved) ? 0.15 : 0.65;
+        }
+        if (!playerProgress.factoryMachineSolved && !machinePadLatched && machinePromptCooldown <= 0 &&
+            dMach < 1.65 && Math.abs(state.y - mp.y) < 1.2) {
+          machinePadLatched = true;
+          machinePromptCooldown = 0.8;
           openGatePuzzle({
             id: 'candyMachine',
             titleKey: 'candyMachineTitle',
@@ -7166,10 +8119,72 @@ html, body {
             puzzleTypes: ['choice']
           });
         }
-        // Exit door pad
+        // Exit door pad (exit-before-reenter latch)
         var ep = factoryWorld.exitPad;
-        if (factoryPortalCooldown <= 0 && Math.hypot(state.x - ep.x, state.z - ep.z) < 1.65 && Math.abs(state.y - ep.y) < 1.2) {
+        var dExit = Math.hypot(state.x - ep.x, state.z - ep.z);
+        if (dExit > 2.7) factoryExitLatched = false;
+        if (ep.mesh && ep.mesh.material) ep.mesh.material.emissiveIntensity = factoryExitLatched ? 0.15 : 0.65;
+        if (!factoryExitLatched && factoryPortalCooldown <= 0 && dExit < 1.65 && Math.abs(state.y - ep.y) < 1.2) {
           exitFactory();
+          return;
+        }
+      } else if (state.mode === 'house') {
+        // World trophies pickup inside house
+        for (var hti = 0; hti < worldTrophies.length; hti++) {
+          var htr = worldTrophies[hti];
+          if (!htr.collected && htr.mode === 'house' && htr.popProgress >= 0.85 &&
+              Math.hypot(state.x - htr.x, state.y + 0.7 - htr.y, state.z - htr.z) < 1.65) {
+            collectTrophy(htr, false);
+          }
+        }
+        // Indoor candies pickup
+        for (var hci = 0; hci < houseWorld.candies.length; hci++) {
+          var hcandy = houseWorld.candies[hci];
+          if (hcandy.active && !hcandy.collected && Math.hypot(state.x - hcandy.x, state.y + 0.7 - hcandy.y, state.z - hcandy.z) < 1.45) {
+            collectCandy(hcandy);
+          }
+        }
+        // Cat Food pickup on High Kitchen Shelf
+        var cf = houseWorld.catFood;
+        if (!cf.taken && Math.hypot(state.x - cf.x, state.y + 0.8 - cf.y, state.z - cf.z) < 1.55) {
+          cf.taken = true;
+          cf.mesh.visible = false;
+          state.carryingCatFood = true;
+          houseWorld.bowl.ringMesh.visible = true;
+          NS.Audio.candy();
+          NS.Audio.meow();
+          spawnParticles(cf.x, cf.y, cf.z, 18, ['#fde047', '#38bdf8', '#ffffff'], 5);
+          if (callbacks.onToast) callbacks.onToast(NS.I18N.t('catFoodFoundToast'));
+          if (callbacks.onHudUpdate) callbacks.onHudUpdate();
+        }
+        // Red Yarn Ball kick interaction
+        var hyb = houseWorld.yarnBall;
+        var dybX = hyb.x - state.x;
+        var dybZ = hyb.z - state.z;
+        var dyb = Math.hypot(dybX, dybZ);
+        if (state.y < 1.2 && dyb < 1.05 && dyb > 0.01) {
+          hyb.vx = (dybX / dyb) * 7.5;
+          hyb.vz = (dybZ / dyb) * 7.5;
+          NS.Audio.paddleHit();
+        }
+        // Tuxedo Cat proximity & feeding!
+        var dCat = Math.hypot(state.x - catState.x, state.z - catState.z);
+        var dBowl = Math.hypot(state.x - houseWorld.bowl.x, state.z - houseWorld.bowl.z);
+        var nearCatNow = (state.y < 1.3 && (dCat < 3.4 || dBowl < 2.8));
+        if (nearCatNow !== state.nearHouseCat) {
+          state.nearHouseCat = nearCatNow;
+          if (callbacks.onHudUpdate) callbacks.onHudUpdate();
+        }
+        if (state.carryingCatFood && state.y < 1.3 && (dCat < 2.05 || dBowl < 2.05)) {
+          feedHouseCat();
+        }
+        // House exit door pad (exit-before-reenter latch)
+        var hep = houseWorld.exitPad;
+        var dHouseExit = Math.hypot(state.x - hep.x, state.z - hep.z);
+        if (dHouseExit > 2.7) houseExitLatched = false;
+        if (hep.mesh && hep.mesh.material) hep.mesh.material.emissiveIntensity = houseExitLatched ? 0.15 : 0.65;
+        if (!houseExitLatched && housePortalCooldown <= 0 && dHouseExit < 1.65 && Math.abs(state.y - hep.y) < 1.2) {
+          exitHouse();
           return;
         }
       } else {
@@ -7198,18 +8213,22 @@ html, body {
           }
         }
 
-        // Grandparents NPCs proximity & surprise trigger
+        // Grandparents NPCs proximity & surprise trigger (exit-before-reenter latch)
         var foundNpcId = null;
         for (var npi = 0; npi < world.npcs.length; npi++) {
           var npc = world.npcs[npi];
           if (!npc.solved) {
             var dNpc = Math.hypot(state.x - npc.x, state.z - npc.z);
             var dPad = Math.hypot(state.x - npc.padX, state.z - npc.padZ);
+            if (latchedNpcId === npc.id && dPad > 2.3) {
+              latchedNpcId = null;
+            }
             if (dNpc < 4.0 && Math.abs(state.y - npc.y) < 1.6) {
               foundNpcId = npc.id;
             }
-            if (npcCooldown <= 0 && dPad < 1.35 && Math.abs(state.y - npc.y) < 1.2) {
-              npcCooldown = 2.0;
+            if (npcCooldown <= 0 && latchedNpcId !== npc.id && dPad < 1.35 && Math.abs(state.y - npc.y) < 1.2) {
+              latchedNpcId = npc.id;
+              npcCooldown = 0.8;
               openGatePuzzle({
                 id: npc.id,
                 titleKey: npc.id === 'npc_zoran' ? 'zoranTitle' : 'borinkaTitle',
@@ -7222,6 +8241,25 @@ html, body {
         if (foundNpcId !== state.nearNpcId) {
           state.nearNpcId = foundNpcId;
           if (callbacks.onHudUpdate) callbacks.onHudUpdate();
+        }
+
+        // Čegarska 2 House Door Portal (exit-before-reenter latch)
+        var hPort = world.housePortal;
+        var distToHouse = Math.hypot(state.x - hPort.x, state.z - hPort.z);
+        if (distToHouse > 2.6) {
+          houseEntryLatched = false;
+        }
+        if (hPort.padMesh && hPort.padMesh.material) {
+          hPort.padMesh.material.emissiveIntensity = houseEntryLatched ? 0.15 : 0.65;
+        }
+        var isNearHouse = distToHouse < 4.8 && Math.abs(state.y - hPort.y) < 2.0;
+        if (isNearHouse !== state.nearHousePortal) {
+          state.nearHousePortal = isNearHouse;
+          if (callbacks.onHudUpdate) callbacks.onHudUpdate();
+        }
+        if (!houseEntryLatched && housePortalCooldown <= 0 && distToHouse < 1.55 && Math.abs(state.y - hPort.y) < 1.5) {
+          enterHouse();
+          return;
         }
 
         // Checkpoints
@@ -7254,29 +8292,36 @@ html, body {
           }
         }
 
-        // Factory Portal Check at CP 4
+        // Factory Portal Check at CP 4 (exit-before-reenter latch)
         var fPort = world.factoryPortal;
         var distToPortal = Math.hypot(state.x - fPort.x, state.z - fPort.z);
+        if (distToPortal > 2.8) {
+          factoryEntryLatched = false;
+        }
         var isNear = distToPortal < 7.8 && Math.abs(state.y - fPort.y) < 2.2;
         if (isNear !== state.nearFactoryPortal) {
           state.nearFactoryPortal = isNear;
           if (callbacks.onHudUpdate) callbacks.onHudUpdate();
         }
-        if (factoryPortalCooldown <= 0 && distToPortal < 1.75 && Math.abs(state.y - fPort.y) < 1.6) {
+        if (!factoryEntryLatched && factoryPortalCooldown <= 0 && distToPortal < 1.75 && Math.abs(state.y - fPort.y) < 1.6) {
           requestEnterFactory();
           return;
         }
 
-        // Arcade Minigame Portals check
+        // Arcade Minigame Portals check (must step out of circle before re-entering!)
         var foundMgId = null;
         for (var mgi = 0; mgi < world.minigamePortals.length; mgi++) {
           var mgp = world.minigamePortals[mgi];
           var dMg = Math.hypot(state.x - mgp.padX, state.z - mgp.padZ);
+          if (latchedMinigamePortalId === mgp.id && dMg > 2.45) {
+            latchedMinigamePortalId = null;
+          }
           if (dMg < 4.4 && Math.abs(state.y - mgp.y) < 2.0) {
             foundMgId = mgp.id;
           }
-          if (minigamePortalCooldown <= 0 && dMg < 1.4 && Math.abs(state.y - mgp.y) < 1.4) {
-            minigamePortalCooldown = 2.0;
+          if (minigamePortalCooldown <= 0 && latchedMinigamePortalId !== mgp.id && dMg < 1.4 && Math.abs(state.y - mgp.y) < 1.4) {
+            latchedMinigamePortalId = mgp.id;
+            minigamePortalCooldown = 0.15;
             if (callbacks.onOpenMinigame) callbacks.onOpenMinigame(mgp.id);
             return;
           }
@@ -7373,11 +8418,13 @@ html, body {
       if (callbacks.onHudUpdate) callbacks.onHudUpdate();
     }
 
-    function checkCosmeticUnlocks(starCount, candyCount) {
+    function checkCosmeticUnlocks(starCount, candyCount, catFedCount) {
+      var fed = catFedCount !== undefined ? catFedCount : (playerProgress ? (playerProgress.catFedCount || 0) : 0);
       NS.Players.HATS.forEach(function (h) {
         var starHit = h.starsRequired && h.starsRequired === starCount;
         var candyHit = h.candiesRequired && h.candiesRequired === candyCount;
-        if ((starHit || candyHit) && callbacks.onToast) {
+        var catHit = h.catFedRequired && h.catFedRequired === fed;
+        if ((starHit || candyHit || catHit) && callbacks.onToast) {
           callbacks.onToast(NS.I18N.t('newCosmeticToast', { item: NS.I18N.t(h.nameKey) }));
         }
       });
@@ -7491,8 +8538,10 @@ html, body {
       if (playerProfile) NS.Players.saveProgress(playerProfile.id, playerProgress);
 
       var activeMode = state.mode;
-      var activeGroup = activeMode === 'factory' ? factoryWorld.group : world.group;
-      var activePlats = activeMode === 'factory' ? factoryWorld.platforms : world.platforms;
+      var activeGroup = activeMode === 'factory' ? factoryWorld.group
+        : (activeMode === 'house' ? houseWorld.group : world.group);
+      var activePlats = activeMode === 'factory' ? factoryWorld.platforms
+        : (activeMode === 'house' ? houseWorld.platforms : world.platforms);
 
       var curPlat = null;
       for (var pi = 0; pi < activePlats.length; pi++) {
@@ -7524,6 +8573,10 @@ html, body {
           sy = chosenPortal.y + 1.45;
           sz = chosenPortal.z;
         }
+      } else if (activeMode === 'house') {
+        sx = houseWorld.bowl.x;
+        sy = 1.65;
+        sz = houseWorld.bowl.z;
       }
 
       for (var k = 0; k < count; k++) {
@@ -7657,7 +8710,8 @@ html, body {
 
     function updateCameraAndAtmosphere(dt) {
       // Zone sky/fog smooth blend
-      var target = state.mode === 'factory' ? ZONE_COLORS.factory : (ZONE_COLORS[state.currentZone] || ZONE_COLORS[1]);
+      var target = state.mode === 'factory' ? ZONE_COLORS.factory
+        : (state.mode === 'house' ? ZONE_COLORS.house : (ZONE_COLORS[state.currentZone] || ZONE_COLORS[1]));
       currentSky.lerp(target.sky, Math.min(1, dt * 1.8));
       currentFog.lerp(target.fog, Math.min(1, dt * 1.8));
       scene.fog.color.copy(currentFog);
@@ -7672,6 +8726,9 @@ html, body {
       if (state.mode === 'factory') {
         desiredCamX = Math.max(-12.6, Math.min(12.6, desiredCamX));
         desiredCamZ = Math.max(-12.6, Math.min(16.6, desiredCamZ));
+      } else if (state.mode === 'house') {
+        desiredCamX = Math.max(-10.6, Math.min(10.6, desiredCamX));
+        desiredCamZ = Math.max(-9.6, Math.min(11.6, desiredCamZ));
       }
 
       camera.position.x += (desiredCamX - camera.position.x) * Math.min(1, dt * 8);
@@ -7780,6 +8837,11 @@ html, body {
       requestEnterFactory: requestEnterFactory,
       enterFactory: enterFactory,
       exitFactory: exitFactory,
+      enterHouse: enterHouse,
+      exitHouse: exitHouse,
+      petHouseCat: petHouseCat,
+      feedHouseCat: feedHouseCat,
+      latchNearbyPortals: latchNearbyPortals,
       unlockGate: unlockGate,
       rewardMinigameWin: rewardMinigameWin,
       throwPendingTrophies: throwPendingTrophies,
@@ -7799,7 +8861,32 @@ html, body {
         }
         return collected;
       },
-      setMinigameCooldown: function (sec) { minigamePortalCooldown = sec || 1.8; },
+      movePlayerForTest: function (x, y, z) {
+        state.x = x;
+        if (y !== undefined && y !== null) state.y = y;
+        state.z = z;
+        state.vx = 0;
+        state.vy = 0;
+        state.vz = 0;
+        snapCameraToPlayer();
+      },
+      collectCatFoodForTest: function () {
+        if (state.mode !== 'house') return false;
+        houseWorld.catFood.taken = true;
+        houseWorld.catFood.mesh.visible = false;
+        state.carryingCatFood = true;
+        houseWorld.bowl.ringMesh.visible = true;
+        if (callbacks.onHudUpdate) callbacks.onHudUpdate();
+        return true;
+      },
+      kickYarnForTest: function () {
+        if (state.mode !== 'house') return false;
+        houseWorld.yarnBall.vx = 6.5;
+        houseWorld.yarnBall.vz = -4.2;
+        return true;
+      },
+      setMinigameCooldown: function (sec) { minigamePortalCooldown = sec || 0.6; },
+      renderCharacterPreview: renderCharacterPreview,
       refreshAllLanguageTextures: refreshAllLanguageTextures,
       setPaused: function (p) { state.paused = !!p; },
       setJoystick: function (x, y, active) {
@@ -7815,12 +8902,21 @@ html, body {
       },
       getWorld: function () { return world; },
       getFactoryWorld: function () { return factoryWorld; },
+      getHouseWorld: function () { return houseWorld; },
       getState: function () {
         return {
           running: state.running,
           paused: state.paused,
           mode: state.mode,
           nearFactoryPortal: state.nearFactoryPortal,
+          nearHousePortal: state.nearHousePortal,
+          nearHouseCat: state.nearHouseCat,
+          carryingCatFood: state.carryingCatFood,
+          houseCatFedThisVisit: state.houseCatFedThisVisit,
+          catFedCount: playerProgress ? (playerProgress.catFedCount || 0) : 0,
+          latchedMinigamePortalId: latchedMinigamePortalId,
+          factoryEntryLatched: factoryEntryLatched,
+          houseEntryLatched: houseEntryLatched,
           nearNpcId: state.nearNpcId,
           nearMinigameId: state.nearMinigameId,
           wonMinigames: playerProgress && playerProgress.wonMinigames ? playerProgress.wonMinigames.slice() : [],
@@ -8830,6 +9926,13 @@ html, body {
       requestEnterFactory: engine.requestEnterFactory,
       enterFactory: engine.enterFactory,
       exitFactory: engine.exitFactory,
+      enterHouse: engine.enterHouse,
+      exitHouse: engine.exitHouse,
+      petHouseCat: engine.petHouseCat,
+      feedHouseCat: engine.feedHouseCat,
+      movePlayerForTest: engine.movePlayerForTest,
+      collectCatFoodForTest: engine.collectCatFoodForTest,
+      kickYarnForTest: engine.kickYarnForTest,
       openMinigame: function (id) {
         openMinigameModal(id);
       },
@@ -8851,6 +9954,10 @@ html, body {
         return engine.openGateById(id);
       },
       getCourseReachabilityReport: engine.getCourseReachabilityReport,
+      setTouchPadVisible: function (v) {
+        forceTouchPad = !!v;
+        updateTouchControlsVisibility();
+      },
       getActivePuzzle: function () {
         if (!puzzleSession.puzzles.length) return null;
         return puzzleSession.puzzles[puzzleSession.stepIndex] || null;
@@ -8897,12 +10004,6 @@ html, body {
       if (!el('wardrobe-modal').classList.contains('hidden')) {
         renderWardrobeModal();
       }
-      if (!el('map-modal').classList.contains('hidden')) {
-        renderMapModal();
-      }
-      if (!el('controls-modal').classList.contains('hidden')) {
-        renderControlsModal();
-      }
       engine.refreshAllLanguageTextures();
     }
 
@@ -8939,11 +10040,13 @@ html, body {
         var bonusLine = (prog.bonusPoints && prog.bonusPoints > 0)
           ? (' • 🏆 ' + prog.bonusPoints)
           : '';
+        var previewUrl = engine.renderCharacterPreview(p, prog.hat || p.defaultHat);
         card.innerHTML =
           '<div class="pc-top">' +
             '<span class="pc-emoji">' + p.emoji + '</span>' +
             '<span class="pc-age">' + I18N.t('ageLabel', { age: p.age }) + '</span>' +
           '</div>' +
+          '<div class="pc-avatar-wrap"><img class="pc-avatar-img" src="' + previewUrl + '" alt="' + p.name + '" /></div>' +
           '<div class="pc-name">' + p.name + '</div>' +
           '<div class="pc-tier">' + statusLine + '</div>' +
           '<div class="pc-stars">' + I18N.t('savedStars', { stars: prog.collectedStars.length }) + candyLine + bonusLine + '</div>';
@@ -8967,11 +10070,13 @@ html, body {
       var cBonusLine = (cProg.bonusPoints && cProg.bonusPoints > 0)
         ? (' • 🏆 ' + cProg.bonusPoints)
         : '';
+      var cPreviewUrl = engine.renderCharacterPreview(customProfile, cProg.hat || 'none');
       cCard.innerHTML =
         '<div class="pc-top">' +
           '<span class="pc-emoji">🌟</span>' +
           '<span class="pc-age">Tier ' + customProfile.tier + '</span>' +
         '</div>' +
+        '<div class="pc-avatar-wrap"><img class="pc-avatar-img" src="' + cPreviewUrl + '" alt="' + (customProfile.name || I18N.t('defaultCustomName')) + '" /></div>' +
         '<div class="pc-name">' + (customProfile.name || I18N.t('defaultCustomName')) + '</div>' +
         '<div class="pc-tier">' + I18N.t('customPlayer') + '</div>' +
         '<div class="pc-stars">' + I18N.t('savedStars', { stars: cProg.collectedStars.length }) + cBonusLine + '</div>';
@@ -9044,12 +10149,8 @@ html, body {
     function updateHud() {
       if (!activeProfile || !activeProgress) return;
       var st = engine.getState();
-      var totalCp = engine.getWorld().checkpoints.length;
-
       el('hud-avatar').textContent = activeProfile.emoji || '🌟';
       el('hud-name').textContent = activeProfile.name;
-      el('hud-zone').textContent = st.mode === 'factory' ? I18N.t('zoneFactoryName') : I18N.t('zone' + st.zone + 'Name');
-      el('hud-cp').textContent = I18N.t('cpLabel', { cp: st.checkpoint + 1, total: totalCp });
       el('hud-stars').textContent = '★ ' + st.stars;
       el('hud-candies').textContent = '🍬 ' + (st.candies || 0);
       el('hud-bonus').textContent = '🏆 ' + (st.bonusPoints || 0);
@@ -9058,6 +10159,18 @@ html, body {
       var factoryBtn = el('btn-factory-action');
       if (st.mode === 'factory') {
         factoryBtn.textContent = I18N.t('exitFactoryBtn');
+        factoryBtn.classList.remove('hidden');
+      } else if (st.mode === 'house') {
+        if (st.nearHouseCat && st.carryingCatFood) {
+          factoryBtn.textContent = I18N.t('feedCatBtn');
+        } else if (st.nearHouseCat) {
+          factoryBtn.textContent = I18N.t('petCatBtn');
+        } else {
+          factoryBtn.textContent = I18N.t('exitHouseBtn');
+        }
+        factoryBtn.classList.remove('hidden');
+      } else if (st.nearHousePortal) {
+        factoryBtn.textContent = I18N.t('enterHouseBtn');
         factoryBtn.classList.remove('hidden');
       } else if (st.nearFactoryPortal) {
         factoryBtn.textContent = I18N.t('enterFactoryBtn');
@@ -9076,15 +10189,9 @@ html, body {
       }
 
       el('btn-wardrobe').title = I18N.t('btnWardrobe');
-      el('btn-map').title = I18N.t('btnMap');
-      el('btn-respawn').title = I18N.t('btnRespawn');
       el('btn-menu').title = I18N.t('btnMenu');
-      el('btn-help').title = I18N.t('btnHelp');
       el('btn-sound').textContent = NS.Audio.isMuted() ? '🔇' : '🔊';
 
-      var phys = Players.getPhysicsForPlayer(activeProfile, activeProgress);
-      el('btn-assist').classList.toggle('active-pill', phys.maxJumps >= 2);
-      el('btn-assist').textContent = phys.maxJumps >= 2 ? '2x🕊️' : '1x🕊️';
       el('touch-jump-btn').textContent = I18N.getLang() === 'sr' ? 'SKOK' : 'JUMP';
       el('bridge-listen-btn').textContent = '🔊 ' + I18N.t('listenBtn');
     }
@@ -9109,6 +10216,16 @@ html, body {
       var st = engine.getState();
       if (st.mode === 'factory') {
         engine.exitFactory();
+      } else if (st.mode === 'house') {
+        if (st.nearHouseCat && st.carryingCatFood) {
+          engine.feedHouseCat();
+        } else if (st.nearHouseCat) {
+          engine.petHouseCat();
+        } else {
+          engine.exitHouse();
+        }
+      } else if (st.nearHousePortal) {
+        engine.enterHouse();
       } else if (st.nearNpcId === 'npc_zoran' || st.nearNpcId === 'npc_borinka') {
         engine.openGateById(st.nearNpcId);
       } else if (st.nearMinigameId) {
@@ -9149,10 +10266,6 @@ html, body {
       NS.Audio.toggleMute();
       updateHud();
     });
-    el('btn-respawn').addEventListener('click', function () {
-      engine.respawnAtCheckpoint();
-      updateHud();
-    });
     el('btn-menu').addEventListener('click', function () {
       engine.bankUncollectedTrophies(true);
       engine.setPaused(true);
@@ -9160,21 +10273,6 @@ html, body {
       el('touch-controls').classList.add('hidden');
       el('start-screen').classList.remove('hidden');
       renderPlayerCards();
-    });
-    el('btn-assist').addEventListener('click', function () {
-      if (!activeProgress || !activeProfile) return;
-      var phys = Players.getPhysicsForPlayer(activeProfile, activeProgress);
-      activeProgress.doubleJumpAssist = !(phys.maxJumps >= 2);
-      Players.saveProgress(activeProfile.id, activeProgress);
-      engine.refreshPhysicsAndLook();
-      updateHud();
-      showVrabacToast(I18N.t('doubleJumpToggled', {
-        state: activeProgress.doubleJumpAssist ? I18N.t('onText') : I18N.t('offText')
-      }), 2200);
-    });
-    el('btn-touch-toggle').addEventListener('click', function () {
-      forceTouchPad = !forceTouchPad;
-      updateTouchControlsVisibility();
     });
 
     el('btn-wardrobe').addEventListener('click', function () {
@@ -9184,26 +10282,6 @@ html, body {
     });
     el('wardrobe-close').addEventListener('click', function () {
       el('wardrobe-modal').classList.add('hidden');
-      engine.setPaused(false);
-    });
-
-    el('btn-map').addEventListener('click', function () {
-      engine.setPaused(true);
-      renderMapModal();
-      el('map-modal').classList.remove('hidden');
-    });
-    el('map-close').addEventListener('click', function () {
-      el('map-modal').classList.add('hidden');
-      engine.setPaused(false);
-    });
-
-    el('btn-help').addEventListener('click', function () {
-      engine.setPaused(true);
-      renderControlsModal();
-      el('controls-modal').classList.remove('hidden');
-    });
-    el('controls-close').addEventListener('click', function () {
-      el('controls-modal').classList.add('hidden');
       engine.setPaused(false);
     });
 
@@ -9513,16 +10591,19 @@ html, body {
     el('puzzle-close-btn').addEventListener('click', function () {
       NS.Audio.stopSpeech();
       el('puzzle-modal').classList.add('hidden');
+      engine.latchNearbyPortals();
       engine.setPaused(false);
     });
 
     // ==================== WARDROBE MODAL ====================
     function isCosmeticUnlocked(item, starCount, candyCount) {
+      if (item.catFedRequired) return ((activeProgress && activeProgress.catFedCount) || 0) >= item.catFedRequired;
       if (item.candiesRequired) return candyCount >= item.candiesRequired;
       return starCount >= item.starsRequired;
     }
 
     function cosmeticReqText(item) {
+      if (item.catFedRequired) return I18N.t('lockedCatFed');
       if (item.candiesRequired) return I18N.t('lockedCandies', { candies: item.candiesRequired });
       return I18N.t('lockedStars', { stars: item.starsRequired });
     }
@@ -9578,69 +10659,6 @@ html, body {
           renderWardrobeModal();
         });
         trailsGrid.appendChild(btn);
-      });
-    }
-
-    // ==================== MAP MODAL ====================
-    function renderMapModal() {
-      el('map-title').textContent = I18N.t('mapTitle');
-      el('map-subtitle').textContent = I18N.t('mapSubtitle');
-      el('map-close').textContent = I18N.t('close');
-
-      var list = el('map-list');
-      list.innerHTML = '';
-
-      // Special Paraćinka Factory shortcut
-      var fBtn = document.createElement('button');
-      fBtn.type = 'button';
-      fBtn.className = 'map-cp-btn map-factory-btn';
-      fBtn.innerHTML =
-        '<span class="map-cp-num">🍬</span>' +
-        '<span class="map-cp-label">' + I18N.t('mapFactoryEntry') + '</span>' +
-        '<span class="map-cp-tag">' + I18N.t('previewTag') + '</span>';
-      fBtn.addEventListener('click', function () {
-        el('map-modal').classList.add('hidden');
-        engine.setPaused(false);
-        engine.requestEnterFactory();
-      });
-      list.appendChild(fBtn);
-
-      // Arcade Minigames quick row
-      var arcRow = document.createElement('div');
-      arcRow.className = 'map-arcade-row';
-      [
-        { id: 'tennis', icon: '🎾', titleKey: 'mg_tennis_title' },
-        { id: 'arkanoid', icon: '💎', titleKey: 'mg_arkanoid_title' },
-        { id: 'tetris', icon: '🧱', titleKey: 'mg_tetris_title' }
-      ].forEach(function (mg) {
-        var ab = document.createElement('button');
-        ab.type = 'button';
-        ab.className = 'map-arcade-btn';
-        ab.textContent = mg.icon + ' ' + I18N.t(mg.titleKey);
-        ab.addEventListener('click', function () {
-          el('map-modal').classList.add('hidden');
-          openMinigameModal(mg.id);
-        });
-        arcRow.appendChild(ab);
-      });
-      list.appendChild(arcRow);
-
-      var lang = I18N.getLang();
-      engine.getWorld().checkpoints.forEach(function (cp) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'map-cp-btn' + (cp.reached ? ' reached' : '');
-        var lbl = lang === 'sr' ? cp.labelSr : cp.labelEn;
-        btn.innerHTML =
-          '<span class="map-cp-num">' + (cp.index + 1) + '</span>' +
-          '<span class="map-cp-label">' + lbl + ' <small>(' + I18N.t('zone' + cp.zone + 'Name') + ')</small></span>' +
-          '<span class="map-cp-tag">' + (cp.reached ? I18N.t('unlockedTag') : I18N.t('previewTag')) + '</span>';
-        btn.addEventListener('click', function () {
-          engine.teleportToCheckpoint(cp.index, false);
-          el('map-modal').classList.add('hidden');
-          engine.setPaused(false);
-        });
-        list.appendChild(btn);
       });
     }
 
@@ -9711,7 +10729,8 @@ html, body {
       activeMinigameId = null;
       NS.Minigames.stop();
       el('minigame-modal').classList.add('hidden');
-      engine.setMinigameCooldown(1.8);
+      engine.latchNearbyPortals();
+      engine.setMinigameCooldown(0.15);
       engine.setPaused(false);
       engine.throwPendingTrophies(closingGameId);
     }
@@ -9721,6 +10740,7 @@ html, body {
     el('mg-replay-btn').addEventListener('click', function () {
       mgRoundRewarded = false;
       el('mg-result').classList.add('hidden');
+      el('mg-result-icon').classList.add('hidden');
       NS.Minigames.restart();
     });
     el('tennis-smash-btn').addEventListener('pointerdown', function (e) {
@@ -9741,14 +10761,7 @@ html, body {
       });
     });
 
-    // ==================== CONTROLS & VICTORY ====================
-    function renderControlsModal() {
-      el('controls-title').textContent = I18N.t('controlsTitle');
-      el('controls-goal').textContent = I18N.t('controlsGoal');
-      el('controls-desktop').textContent = I18N.t('controlsDesktop');
-      el('controls-touch').textContent = I18N.t('controlsTouch');
-      el('controls-close').textContent = I18N.t('close');
-    }
+    // ==================== VICTORY ====================
 
     function showVictoryModal() {
       var st = engine.getState();
